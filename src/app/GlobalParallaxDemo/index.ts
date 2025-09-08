@@ -1,0 +1,1 @@
+export { useDataParallax, type UseDataParallaxOptions } from "./useParallax";

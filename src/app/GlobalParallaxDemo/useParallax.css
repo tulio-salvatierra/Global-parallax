@@ -1,0 +1,165 @@
+/* === Root Wrapper === */
+.parallax-demo-wrap {
+  grid-column-gap: 15em;   /* Large spacing between grid columns (future flex adjustments) */
+  grid-row-gap: 15em;      /* Large spacing between grid rows */
+  flex-flow: column;       /* Stack child sections vertically */
+  width: 100%;
+  padding-bottom: 50vh;    /* Extra bottom padding for scroll space */
+  font-size: min(.85vw, 1rem); /* Responsive font sizing (smallest of viewport width or 1rem) */
+  display: flex;           /* Flex container for rows */
+}
+
+/* === Hero Section === */
+.parallax-demo-hero {
+  justify-content: center; /* Center hero content horizontally */
+  align-items: center;     /* Center hero content vertically */
+  width: 100%;
+  height: 100vh;           /* Full viewport height hero */
+  padding-left: 2em;
+  padding-right: 2em;
+  display: flex;
+  position: relative;
+  overflow: clip;          /* Hide overflowing parallax background */
+}
+
+/* === Background Wrapper (used with images) === */
+.parallax-demo-bg {
+  z-index: 0;              /* Behind text */
+  width: 100%;
+  height: 120%;            /* Taller than container (needed for vertical parallax shift) */
+  position: absolute;      /* Positioned relative to parent */
+}
+
+.parallax-demo-img {
+  object-fit: cover;       /* Maintain aspect ratio while filling container */
+  width: 100%;
+  height: 100%;
+}
+
+/* === Headings === */
+.parallax-demo-h {
+  z-index: 1;              /* Above background */
+  text-align: center;
+  max-width: 15ch;         /* Limit headline to ~15 characters per line */
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 4em;          /* Large default headline */
+  font-weight: 500;
+  line-height: 1;
+  position: relative;
+}
+
+/* === Generic Row Container === */
+.parallax-demo-row {
+  grid-column-gap: 1.25em; /* Horizontal spacing between items */
+  grid-row-gap: 1.25em;    /* Vertical spacing between items */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding-left: 2em;
+  padding-right: 2em;
+  display: flex;
+  position: relative;
+}
+
+/* === One Third Layouts (3 cards per row) === */
+.parallax-demo-row__third {
+  aspect-ratio: 1;                 /* Keep square proportions */
+  width: calc(33.3333% - .833333em); /* One-third width minus gap */
+}
+
+/* === Card Styling (used in 3rd width or custom rows) === */
+.parallax-demo-card {
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  background-color: #ffffff0d;  /* Semi-transparent background */
+  border: 1px solid #fff3;      /* Faint border */
+  border-radius: .75em;         /* Rounded corners */
+  flex-flow: row;
+  justify-content: flex-start;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 2em;
+  display: flex;
+}
+
+/* === Paragraph inside cards (code snippet display) === */
+.parallax-demo-p {
+  margin-bottom: 0;
+  font-family: RM Mono, Arial, sans-serif; /* Monospace for attribute preview */
+  font-size: 1.25em;
+}
+
+/* === Half Width Row (2 items per row) === */
+.parallax-demo-row__half {
+  aspect-ratio: 1;
+  border-radius: .75em;
+  width: 100%;
+  position: relative;
+  overflow: hidden; /* Important for parallax masked backgrounds */
+}
+
+/* === Wrapper for Horizontal Parallax Card Demo === */
+.parallax-demo-card__wrap {
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  background-color: #ffffff0d;
+  border: 1px solid #fff3;
+  border-radius: .75em;
+  flex-flow: row;            /* Side-by-side layout for child cards */
+  justify-content: flex-start;
+  align-items: flex-end;
+  width: 100%;
+  height: 35em;              /* Tall container so children can parallax visibly */
+  padding: 2em;
+  display: flex;
+  overflow: hidden;
+}
+
+/* === Attribute Explanation Box inside sections === */
+.parallax-demo-details {
+  z-index: 1;         /* Float above background */
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+}
+
+/* === Letters/Spans for headline animations === */
+.data-parallax-span {
+  display: inline-block; /* Required for transform-based parallax */
+}
+
+/* === Responsive Adjustments for mobile (<768px) === */
+@media screen and (max-width: 767px) {
+  .parallax-demo-wrap {
+    font-size: 1rem; /* Simpler font scaling for mobile */
+  }
+
+  .parallax-demo-h {
+    font-size: 3em;  /* Slightly smaller headline */
+  }
+
+  .parallax-demo-row {
+    flex-flow: wrap;        /* Stack items vertically */
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+
+  .parallax-demo-row__third {
+    width: 100%;            /* Single column cards on mobile */
+  }
+
+  .parallax-demo-card {
+    padding: 1.25em;        /* Smaller padding on mobile */
+  }
+
+  .parallax-demo-p {
+    font-size: .75em;       /* Smaller text size for notes */
+  }
+
+  .parallax-demo-card__wrap {
+    flex-flow: column;      /* Stack horizontal demo cards vertically */
+    height: auto;           /* Remove fixed height */
+  }
+}
